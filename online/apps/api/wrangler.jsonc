@@ -30,7 +30,7 @@
     {
       "binding": "DB",
       "database_name": "multdesk-production",
-      "database_id": "REPLACE_WITH_DATABASE_ID_FROM_WRANGLER_D1_CREATE",
+      "database_id": "222cd7a0-348b-41ab-b9d8-93cf4ed370ab",
       "migrations_dir": "../../database/migrations"
     }
   ]
