@@ -1,0 +1,15 @@
+{
+  "name": "whatsapp-multidesk",
+  "version": "1.0.0",
+  "description": "Desktop multi-session WhatsApp Web manager",
+  "main": "src/main.js",
+  "scripts": {"start": "electron .", "dist": "electron-builder --win nsis"},
+  "devDependencies": {"electron": "^37.2.0", "electron-builder": "^26.0.12"},
+  "build": {
+    "appId": "com.multidesk.whatsapp",
+    "productName": "WhatsApp MultiDesk",
+    "files": ["src/**/*", "package.json"],
+    "win": {"target": "nsis"},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true}
+  }
+}
