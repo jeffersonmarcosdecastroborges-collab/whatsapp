@@ -2,6 +2,7 @@ export interface Env {
   APP_ORIGIN: string;
   APP_ENV: string;
   REALTIME_HUB: DurableObjectNamespace;
+  DB: D1Database;
 }
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
