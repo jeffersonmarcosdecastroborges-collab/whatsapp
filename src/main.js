@@ -9,6 +9,11 @@ const TOOLBAR_HEIGHT = 72;
 const SIDEBAR_WIDTH = 252;
 const accountsFile = () => path.join(app.getPath('userData'), 'accounts.json');
 
+// Remove apenas o identificador do Electron do User-Agent padrão.
+// Mantém a versão real do Chromium incluída no Electron, evitando informar
+// ao WhatsApp uma versão inventada ou desatualizada do Chrome.
+const whatsappUserAgent = app.userAgentFallback.replace(/\\sElectron\\/[^\\s]+/g, '');
+
 function saveAccounts() {
   try {
     fs.writeFileSync(accountsFile(), JSON.stringify([...accounts.values()].map(a => ({ id: a.id, name: a.name })), null, 2));
@@ -43,6 +48,9 @@ function addAccount(name = '', savedId = null) {
     callback(['notifications', 'media', 'microphone', 'camera', 'clipboard-read'].includes(permission));
   });
   const view = new WebContentsView({ webPreferences: { session: ses, contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  // O WhatsApp Web bloqueia alguns navegadores que se identificam como Electron.
+  // Usamos o Chromium real empacotado no aplicativo, sem o sufixo Electron.
+  view.webContents.setUserAgent(whatsappUserAgent);
   const account = { id, name: name.trim() || `WhatsApp ${accounts.size + 1}`, unread: 0, title: 'WhatsApp', view };
   accounts.set(id, account);
   win.contentView.addChildView(view);
@@ -54,7 +62,7 @@ function addAccount(name = '', savedId = null) {
   });
   view.webContents.on('page-title-updated', (_event, title) => {
     account.title = title || 'WhatsApp';
-    const match = account.title.match(/\((\d{1,4})\)/);
+    const match = account.title.match(/\\((\\d{1,4})\\)/);
     const count = match ? Number(match[1]) : 0;
     if (count > account.unread && activeId !== id) {
       account.unread = count;
