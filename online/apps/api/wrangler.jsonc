@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "multdesk-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "vars": { "APP_ORIGIN": "http://localhost:5173", "APP_ENV": "development" },
+  "durable_objects": {
+    "bindings": [{ "name": "REALTIME_HUB", "class_name": "RealtimeHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RealtimeHub"] }]
+}
